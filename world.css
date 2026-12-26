@@ -79,7 +79,7 @@ h2{font-size:20px;letter-spacing:.04em;font-weight:600}
 #venue{font-size:13px;color:#c5b6a6;display:flex;align-items:center;gap:4px}
 #venue svg{width:14px}
 #scenes,#options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#scenes{max-height:176px;overflow:auto;margin:-3px;padding:3px;scrollbar-width:thin}
+#scenes{max-height:178px;overflow:auto;margin:-4px;padding:4px;scrollbar-width:thin}
 .scene{display:flex;justify-content:start;gap:13px;text-align:left;padding:7px 36px 7px 7px;min-height:78px;background:#ffffff0a}
 .scene[aria-pressed="true"]{background:#59483577}
 .scene img{width:34%;height:60px;object-fit:cover;border-radius:9px}
@@ -143,9 +143,14 @@ body.touring{overflow:hidden;touch-action:none}
   #begin:hover{filter:brightness(1.06);transform:translateY(-2px)}
   #begin:hover svg{transform:translateX(4px)}
 }
-@media(max-height:790px) and (min-width:901px){
-  #home{padding-block:78px}
-  .panel{--pad:21px;--gap:16px;width:min(100%,max(820px,133svh))}
+#place .series::after{content:' · '}
+@media(min-width:731px){
+  #preview{grid-area:1/2/3/3;margin-bottom:calc(78px + var(--gap))}
+  #begin{grid-area:2/2}
+}
+@media(max-height:860px) and (min-width:901px){
+  #home{padding-block:74px 68px}
+  .panel{--pad:21px;--gap:16px;width:min(100%,max(820px,130svh))}
   .role{aspect-ratio:.8}
   #roles{margin-top:14px}
   header{padding-top:18px}
@@ -158,7 +163,7 @@ body.touring{overflow:hidden;touch-action:none}
   .scene small{font-size:12px}
 }
 @media(max-width:900px){
-  #home{padding-inline:14px}
+  #home{padding:78px 14px}
   .panel{--gap:14px;--pad:17px;border-radius:21px}
   .head{gap:16px}
   .tabs button{width:60px;height:28px}
@@ -179,8 +184,8 @@ body.touring{overflow:hidden;touch-action:none}
   .tools button,#bar button{font-size:13px;height:37px;min-width:37px}
   #full svg{font-size:15px}
   #help,#swap{padding-inline:11px}
-  #home{padding-block:70px 28px}
-  .panel{grid-template-columns:1.42fr 1fr;max-width:530px;--gap:13px;--pad:14px}
+  #home{padding-block:70px 18px}
+  .panel{grid-template-columns:1.42fr 1fr;max-width:clamp(370px,62svh,530px);--gap:13px;--pad:14px}
   .roster{display:contents}
   .roster .head{grid-column:1/-1;justify-content:space-between}
   h1{font-size:21px}
@@ -188,7 +193,9 @@ body.touring{overflow:hidden;touch-action:none}
   .tabs{padding:3px}
   .tabs button{font-size:14px}
   #roles{grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:6px}
-  .role{aspect-ratio:.76}
+  .role{aspect-ratio:.76;width:100%;max-height:clamp(58px,25svh - 108px,104px)}
+  .role img{height:100%;object-fit:cover;object-position:50% 22%}
+  .role .check{right:3px;top:3px}
   .dice{gap:3px;font-size:11px}
   .dice svg{font-size:9px}
   #preview{border-radius:11px}
@@ -260,7 +267,7 @@ body.touring{overflow:hidden;touch-action:none}
 #members small{color:var(--muted);font-size:13px}
 #members b{white-space:nowrap}
 #switchNet:hover,#members button:hover{background:#ffe8bd26}
-@media(max-width:1000px){
+@media(max-width:1140px){
   #mode{top:71px}
 }
 @media(max-width:730px){
@@ -276,6 +283,9 @@ body.touring{overflow:hidden;touch-action:none}
 }
 @media(max-width:480px){
   #place .venueName{display:none}
+  #place{line-height:1.15;text-align:left}
+  #place .series{display:block;color:var(--gold);font-size:11px}
+  #place .series::after{content:none}
 }
 @media(max-width:420px){
   .touring header{padding-inline:10px}

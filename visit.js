@@ -1,7 +1,7 @@
 import {avatar,unpack} from './avatar.js?v=2'
 import {Walker,readMap,clamp} from './motion.js'
-import {stage,building,dispose} from './stage.js?v=2'
-import {company} from './company.js'
+import {stage,building,dispose} from './stage.js?v=3'
+import {company} from './company.js?v=3'
 const $ = s=>document.querySelector(s)
 const paint = ()=>new Promise(resolve=>requestAnimationFrame(resolve))
 

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {avatar} from './avatar.js?v=2'
-import {dispose} from './stage.js?v=2'
+import {dispose} from './stage.js?v=3'
 import {relay} from './relay.js'
 import {descriptions,levelOf,meet,record,sample,snapshot,validPacket} from './peers.js'
 

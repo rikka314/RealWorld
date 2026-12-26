@@ -4,23 +4,46 @@ import {GLTFLoader} from './vendor/loaders/GLTFLoader.js'
 // Keep the original triangles and transform repeated meshes with instance matrices.
 // Splitting large groups into local clusters keeps the frustum test useful indoors.
 export async function building(buffer,signal) {
-  const {scene} = await new GLTFLoader().parseAsync(buffer,'')
+  const {scene,parser} = await new GLTFLoader().parseAsync(buffer,'')
+  const dense=parser.json.extensionsUsed?.includes('EXT_mesh_gpu_instancing')
   scene.updateMatrixWorld(true)
   const clusters = new Map()
+  const batched = []
   const center = new T.Vector3()
   scene.traverse(mesh=>{
     if(!mesh.isMesh)return
     const {geometry,material} = mesh
+    // For large instanced buildings approximate refraction with tinted alpha.
+    // A full second render of the building for each frame makes walking choppy.
+    if(dense && material.transmission>0){
+      if(material.transparent){
+        material.color.multiply(new T.Color(0xffffff).lerp(material.color,material.transmission))
+      }else{
+        material.transparent=true
+        material.opacity=1-material.transmission
+      }
+      material.transmission=0
+    }
+    if(material.transparent)material.depthWrite=false
+    if(material.map)material.map.anisotropy=4
+    if(mesh.isInstancedMesh){
+      mesh.computeBoundingSphere()
+      batched.push(mesh)
+      return
+    }
     if(!geometry.boundingSphere)geometry.computeBoundingSphere()
     const p = center.copy(geometry.boundingSphere.center).applyMatrix4(mesh.matrixWorld)
     const tile = [Math.floor(p.x/18),Math.floor(p.y/5),Math.floor(p.z/18)]
     const key = [geometry.id,material.id,...tile].join('/')
     if(!clusters.has(key))clusters.set(key,[])
     clusters.get(key).push(mesh)
-    if(material.transparent)material.depthWrite=false
-    if(material.map)material.map.anisotropy=4
   })
   const result = new T.Group()
+  for(const mesh of batched){
+    mesh.matrixAutoUpdate=false
+    mesh.matrix.copy(mesh.matrixWorld)
+    result.add(mesh)
+  }
   for(const group of clusters.values()){
     const first = group[0]
     let draw

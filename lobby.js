@@ -7,6 +7,7 @@ const element = (tag, cls, text) => {
   if (text) el.textContent = text
   return el
 }
+const titleOf=scene=>[scene.name,scene.model,scene.variant].filter(Boolean).join(' · ')
 const prefs = {
   get(key){try{return localStorage.getItem('realworld.'+key)}catch{return null}},
   set(key,value){try{localStorage.setItem('realworld.'+key,value)}catch{}}
@@ -70,6 +71,7 @@ function renderScenes() {
     for(const scene of scenes){
       const btn=element('button','scene')
       btn.dataset.scene = scene.id
+      btn.setAttribute('aria-label',titleOf(scene))
       const img = new Image()
       img.alt = ''
       img.src = './assets/scenes/'+scene.id+'-thumb.webp'
@@ -115,7 +117,7 @@ async function start(scene, floor = scene.start){
   const {signal} = controller
   $('#home').hidden = true
   $('#opening').hidden = false
-  $('#openingTitle').textContent = scene.name + ' · ' + scene.variant
+  $('#openingTitle').textContent = titleOf(scene)
   const progress=(value,message)=>{
     if(signal.aborted)return
     $('.progress i').style.width = value+'%'
@@ -124,7 +126,7 @@ async function start(scene, floor = scene.start){
   progress(0,'准备场景')
   try{
     if(!window.DecompressionStream)throw Error('请使用新版 Chrome、Edge、Safari 或 Firefox。')
-    const {visit} = await import('./visit.js?v=2')
+    const {visit} = await import('./visit.js?v=3')
     if(signal.aborted)return
     const game = await visit({scene,role,roles:ids,floor,signal,progress,home})
     if(signal.aborted){game.close();return}
@@ -133,12 +135,12 @@ async function start(scene, floor = scene.start){
     $('#opening').hidden = true
     document.body.classList.add('touring')
     $('#game').hidden = $('#bar').hidden = false
-    $('#place').replaceChildren(element('span','venueName',scene.name+' · '),scene.variant)
-    $('#swap').setAttribute('aria-label','切换场景，当前为'+scene.name+' · '+scene.variant)
+    $('#place').replaceChildren(element('span','venueName',scene.name+' · '),element('span','series',scene.model),scene.variant)
+    $('#swap').setAttribute('aria-label','切换场景，当前为'+titleOf(scene))
     $('#levelKeys').textContent = '1 – '+scene.floors.length
     $('#profile img').src='./assets/people/'+role+'-portrait.webp'
     $('#profile span').textContent=role.toUpperCase()
-    document.title = scene.name+' · '+scene.variant+' | RealWorld'
+    document.title = titleOf(scene)+' | RealWorld'
     game.play()
   } catch(err) {
     if(signal.aborted)return
