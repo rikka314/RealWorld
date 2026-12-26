@@ -18,9 +18,9 @@ export async function unpack(url, signal, progress = () => {}) {
   return data
 }
 
-// Vertex clips baked from the Rocketbox FBX files. The first-person camera lives just
-// in front of the head. Omit the head material and clip the collar above eye level.
-export async function avatar(id, signal, preview = false) {
+// Only the local first-person model omits the head. Remote visitors and portraits
+// use the complete model including the hair opacity map.
+export async function avatar(id, signal, full = false) {
   const dir = './assets/people/'
   const data = await unpack(dir + id + '.bin', signal)
   let offset = 4 + new DataView(data).getUint32(0, true)
@@ -43,7 +43,7 @@ export async function avatar(id, signal, preview = false) {
   }
   const loader = new T.TextureLoader()
   const materials = await Promise.all(groups.map(async ([file]) => {
-    if (!preview && !file.includes('-body')) return new T.MeshBasicMaterial({visible:false})
+    if (!full && !file.includes('-body')) return new T.MeshBasicMaterial({visible:false})
     const map = await loader.loadAsync(dir + file)
     map.colorSpace = T.SRGBColorSpace
     map.anisotropy = 4
@@ -55,10 +55,10 @@ export async function avatar(id, signal, preview = false) {
   const root = new T.Group()
   root.add(mesh)
   let gait = 0, elapsed = 0, first = true
-  function pose(dt, distance, crouched) {
+  function pose(dt, distance, crouched, airborne = false) {
     elapsed += dt
     gait += distance / 1.54
-    const walking = distance > .00001 && !crouched
+    const walking = distance > .00001 && !crouched && !airborne
     const clip = crouched ? clips.down : walking ? clips.walk : clips.idle
     const time = walking ? (gait%1)*clip.n : (1-Math.abs(elapsed/clip.time%2-1))*(clip.n-1)
     const frame = Math.floor(time), frac = time-frame
@@ -66,7 +66,9 @@ export async function avatar(id, signal, preview = false) {
     const mix = first ? 1 : 1-Math.exp(-dt*25)
     const v = positions.array
     for (let i=0; i<v.length; i++) {
-      const val = .0001*(clip.data[base+i]*(1-frac) + clip.data[next+i]*frac)
+      let val = .0001*(clip.data[base+i]*(1-frac) + clip.data[next+i]*frac)
+      // Blend in the rig's bent knees and raise the feet when airborne.
+      if(airborne)val=.78*val+.22*.0001*clips.down.data[i]+(i%3===2?.128:0)
       v[i] += (val-v[i])*mix
     }
     first = false

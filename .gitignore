@@ -1,6 +1,4 @@
-# Local-only bake inputs for headshots. The site loads the rendered portraits instead.
-assets/people/*-head.webp
-assets/people/*-opacity.webp
+# Full avatars (including heads and hair) are needed to render other visitors.
 *.log
 .env*
 Thumbs.db

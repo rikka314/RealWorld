@@ -110,6 +110,8 @@ export function stage(world, character) {
   canvas.tabIndex = 0
   const camera = new T.PerspectiveCamera(72,1,.042,320)
   const scene = new T.Scene()
+  const guests = new T.Group()
+  scene.add(guests)
   scene.background = new T.Color(0xcfe2ee)
   scene.fog = new T.Fog(0xcfe2ee,65,220)
   scene.add(world,character.root,new T.HemisphereLight(0xfffdfa,0xd7dae4,1.9))
@@ -151,5 +153,5 @@ export function stage(world, character) {
     renderer.forceContextLoss()
     canvas.remove()
   }
-  return {canvas,resize,render,close}
+  return {canvas,guests,resize,render,close}
 }

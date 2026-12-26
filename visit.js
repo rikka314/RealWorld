@@ -1,10 +1,11 @@
-import {avatar,unpack} from './avatar.js'
+import {avatar,unpack} from './avatar.js?v=2'
 import {Walker,readMap,clamp} from './motion.js'
-import {stage,building,dispose} from './stage.js'
+import {stage,building,dispose} from './stage.js?v=2'
+import {company} from './company.js'
 const $ = s=>document.querySelector(s)
 const paint = ()=>new Promise(resolve=>requestAnimationFrame(resolve))
 
-export async function visit({scene,role,floor,signal,progress,home}){
+export async function visit({scene,role,roles,floor,signal,progress,home}){
   const prefix='./assets/scenes/'+scene.id
   const src=ext=>prefix+ext+'?v='+scene.version
   let model=0,nav=0
@@ -27,7 +28,7 @@ export async function visit({scene,role,floor,signal,progress,home}){
     output=stage(world,character)
     output.render(player,0,0)
     progress(100,'准备就绪')
-    return control({scene,player,output,home})
+    return control({scene,player,role,roles,output,home})
   }catch(error){
     if(output)output.close()
     else{
@@ -38,7 +39,7 @@ export async function visit({scene,role,floor,signal,progress,home}){
   }
 }
 
-function control({scene,player,output,home}) {
+function control({scene,player,role,roles,output,home}) {
   const {canvas}=output
   const touch=matchMedia('(pointer:coarse)').matches
   const events=new AbortController()
@@ -46,7 +47,7 @@ function control({scene,player,output,home}) {
   const keys=new Set()
   const stick={x:0,y:0,id:null}
   const floors=$('#floors'), hint=$('#notice'), mode=$('#mode'),air=$('#air')
-  let raf, timer, closed=false, drag=null, last=0, previousLevel, previousMode, dirty=true
+  let raf, timer, companions, closed=false, drag=null, last=0, previousLevel, previousMode, dirty=true
   function tell(text){
     clearTimeout(timer)
     hint.textContent=text
@@ -74,6 +75,7 @@ function control({scene,player,output,home}) {
   function go(level){
     if(!player.stops[level-1])return
     player.teleport(level)
+    companions?.reset()
     dirty=true
     tell(level+'F · '+scene.place)
     canvas.focus({preventScroll:true})
@@ -96,6 +98,10 @@ function control({scene,player,output,home}) {
   }
   const accepted=/^(Key[WASDCR]|Digit[1-9]|Arrow(Left|Right|Up|Down)|Space|Shift(Left|Right))$/
   function keydown(e){
+    if(e.code==='KeyP'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('dialog[open]')){
+      companions.open()
+      return
+    }
     if(e.metaKey||e.altKey||e.ctrlKey||$('dialog[open]')||!accepted.test(e.code))return
     if(e.code==='Space' && e.target.closest?.('button') && e.target.matches(':focus-visible'))return
     e.preventDefault()
@@ -177,6 +183,7 @@ function control({scene,player,output,home}) {
     const dt=last?Math.min(.09,Math.max(0,(time-last)/1000)):0
     last=time
     if(document.hidden||$('dialog[open]'))return
+    if(companions.tick(time))dirty=true
     const k=key=>Number(keys.has(key))
     const controls={
       strafe:k('KeyD')-k('KeyA')+stick.x,
@@ -216,12 +223,15 @@ function control({scene,player,output,home}) {
     output.resize()
     canvas.focus({preventScroll:true})
     updateHUD()
+    companions=company({scene,player,role,roles,guests:output.guests,tell,release,on,canvas,refresh:()=>{dirty=true}})
     tell(touch?'左侧摇杆移动 · 滑动转向 · 连点 ↑ 飞行':'单击锁定视角 · WASD 移动 · 双击空格飞行')
     raf=requestAnimationFrame(frame)
   }
   function close(){
     if(closed)return
     closed=true
+    companions?.stop()
+    if($('#gather').open)$('#gather').close()
     events.abort()
     release()
     cancelAnimationFrame(raf)

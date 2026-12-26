@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#201e1c">
   <title>RealWorld · 场景漫游</title>
   <link rel="icon" href="./mark.svg">
-  <link rel="stylesheet" href="./world.css">
+  <link rel="stylesheet" href="./world.css?v=2">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -19,6 +19,7 @@
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H4m6-7-7 7 7 7"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
     <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M15 4.5a3.5 3.5 0 0 1 0 7M17 14a6 6 0 0 1 5 6"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
     <symbol id="i-dice" viewBox="0 0 24 24"><g transform="rotate(18 12 12)"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="3.5"/><path stroke-width="2.8" d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></g></symbol>
@@ -34,6 +35,7 @@
     <div id="bar" hidden>
       <button id="return" aria-label="返回选角 (J)" title="返回选角 (J)"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
       <button id="swap" title="切换场景"><span id="place"></span><svg aria-hidden="true"><use href="#i-swap"/></svg></button>
+      <button id="online" title="同场景访客 (P)" aria-haspopup="dialog"><i></i><span>连接中</span></button>
     </div>
     <div class="tools">
       <button id="help" aria-label="操作说明"><svg aria-hidden="true"><use href="#i-keys"/></svg><span>操作说明</span></button>
@@ -49,6 +51,10 @@
             <button data-group="f" aria-pressed="true">女生</button>
             <button data-group="m" aria-pressed="false">男生</button>
           </div>
+          <label class="multiplayer" title="开启后，同一场景的所有访客都能看到你的角色和动作">
+            <svg aria-hidden="true"><use href="#i-group"/></svg>公开联机
+            <input type="checkbox" id="shared" role="switch" checked>
+          </label>
         </div>
         <div id="roles" role="group" aria-label="人物列表"></div>
       </div>
@@ -107,15 +113,23 @@
       <p>开启或退出飞行<span>快速按两次 <kbd>空格</kbd></span></p>
       <p>飞行时上升 · 下降<span><kbd>空格</kbd> · <kbd>Shift</kbd> 或 <kbd>C</kbd></span></p>
       <p>切换楼层 · 回到起点<span><kbd id="levelKeys">1 – 6</kbd> · <kbd>R</kbd></span></p>
+      <p>同场景访客<span><kbd>P</kbd> 或点左上角人数</span></p>
       <p>释放鼠标 · 返回选角<span><kbd>Esc</kbd> · <kbd>J</kbd></span></p>
     </div>
     <p class="phone-help">用左侧摇杆移动，右侧滑动转向。点向上箭头跳跃，连点两次或点纸飞机切换飞行，长按上下箭头升降。</p>
+    <p class="note">公开联机时，同一版本的访客能互相看见。点击在线人数可找到同伴。临时编号、角色和场景内的位置、朝向与动作通过公共中继同步。关闭「公开联机」可独自游览。</p>
     <p class="note">步行时避开墙体和家具。飞行可穿越模型，退出时会落在下方可站立处。建筑根据公开资料建模，部分空间为推定。</p>
+  </dialog>
+  <dialog id="gather" aria-labelledby="gatherTitle">
+    <div class="head"><h2 id="gatherTitle">同场景访客</h2><button aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="identity"><svg aria-hidden="true"><use href="#i-group"/></svg><b id="myName"></b>（我）<button id="switchNet">切换单人</button></div>
+    <p id="netStatus"></p>
+    <div id="members"></div>
   </dialog>
   <dialog id="pick">
     <div class="head"><h2>切换场景</h2><button aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div id="options"></div>
   </dialog>
-  <script type="module" src="./lobby.js"></script>
+  <script type="module" src="./lobby.js?v=2"></script>
 </body>
 </html>

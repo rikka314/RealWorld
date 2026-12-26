@@ -124,16 +124,17 @@ async function start(scene, floor = scene.start){
   progress(0,'准备场景')
   try{
     if(!window.DecompressionStream)throw Error('请使用新版 Chrome、Edge、Safari 或 Firefox。')
-    const {visit} = await import('./visit.js')
+    const {visit} = await import('./visit.js?v=2')
     if(signal.aborted)return
-    const game = await visit({scene,role,floor,signal,progress,home,swap:()=>$('#swap').click()})
+    const game = await visit({scene,role,roles:ids,floor,signal,progress,home})
     if(signal.aborted){game.close();return}
     trip = game
     pending = null
     $('#opening').hidden = true
     document.body.classList.add('touring')
     $('#game').hidden = $('#bar').hidden = false
-    $('#place').textContent = scene.name+' · '+scene.variant
+    $('#place').replaceChildren(element('span','venueName',scene.name+' · '),scene.variant)
+    $('#swap').setAttribute('aria-label','切换场景，当前为'+scene.name+' · '+scene.variant)
     $('#levelKeys').textContent = '1 – '+scene.floors.length
     $('#profile img').src='./assets/people/'+role+'-portrait.webp'
     $('#profile span').textContent=role.toUpperCase()
@@ -156,6 +157,8 @@ async function setup(){
   ;[scenes,ids] = await Promise.all([load('scenes.json'),load('assets/people/roles.json')])
   const requested = new URLSearchParams(location.search).get('scene') || prefs.get('scene')
   const saved = prefs.get('role')
+  $('#shared').checked=prefs.get('shared')!=='off'
+  $('#shared').onchange=()=>prefs.set('shared',$('#shared').checked?'on':'off')
   renderScenes()
   selectScene(scenes.find(s=>s.id===requested)||scenes[0])
   selectRole(ids.includes(saved)?saved:groups.f)
