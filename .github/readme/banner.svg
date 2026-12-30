@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" role="img" aria-label="RealWorld · 校园场景漫游">
+  <title>RealWorld · 围绕中庭，逐层探索图书馆</title>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#162b43"/><stop offset="1" stop-color="#255a76"/></linearGradient>
+    <pattern id="axon" width="100" height="50" patternUnits="userSpaceOnUse"><path d="M0 0L100 50M0 50L100 0" fill="none" stroke="#91c7d7" opacity=".15"/></pattern>
+    <linearGradient id="draft"><stop stop-color="#152d46"/><stop offset=".64" stop-color="#152d46" stop-opacity=".04"/></linearGradient>
+    <g id="level" stroke="#bde4ee" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M-209 0L-28 87 204-15V-4L-28 99-209 11Z" fill="#2c6485"/>
+      <path d="M-28 87V99L204-4V-15Z" fill="#133853"/>
+      <path fill-rule="evenodd" d="M-209 0L20-99 204-15-28 87ZM-85-4L10-46 87-11-10 33Z" fill="#94ccda" fill-opacity=".87"/>
+      <path d="M-190 0L18-89 184-15-28 77ZM-83-4L-10 30 82-10M-140-29L42 56M-80-55L-36-35M-4-91L177-4" fill="none" stroke="#e4f3f4" stroke-width="1"/>
+      <path d="M-9 32V43L87 1V-11Z" fill="#efb878" stroke="#f9d599"/>
+    </g>
+    <style>@media(prefers-reduced-motion:reduce){.slow{display:none}}</style>
+  </defs>
+  <rect width="1280" height="380" rx="18" fill="url(#paper)"/>
+  <rect width="1280" height="380" rx="18" fill="url(#axon)"/>
+  <rect width="1280" height="380" rx="18" fill="url(#draft)"/>
+  <rect class="slow" width="1280" height="380" rx="18" fill="url(#axon)" opacity=".24">
+    <animate attributeName="opacity" values=".24;.94;.24" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <g transform="translate(946 193)">
+    <path d="M-209-138V127M-28-48V178M204-148V99M20-168V14" fill="none" stroke="#bbdbe1" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <use href="#level" y="60"/>
+    <path d="M-183-11V69M-142 6V88M-98 23V107M-55 46V131M181-26V54M136-6V74M90 14V94M45 33V113M0 55V134" stroke="#a4d1e0" stroke-width="5"/>
+    <use href="#level" y="3"/>
+    <use href="#level" y="-57"/>
+    <path d="M-209-57L-28 30 204-72" fill="none" stroke="#ffcc90" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-133-72L-51-33 120-108" stroke="#21465c" stroke-width="5" fill="none" stroke-dasharray="8 5"/>
+    <g fill="#ffd294" stroke="#213f57" stroke-width="3"><circle cx="-133" cy="-72" r="8"/><circle cx="120" cy="-108" r="8"/></g>
+    <circle class="slow" r="7" fill="#fffbdf" stroke="#a45018" stroke-width="2"><animateMotion path="M-133-72L-51-33 120-108-51-33-133-72" dur="12s" repeatCount="indefinite"/></circle>
+    <path d="M240-82V109M231-82H249M231 109H249M234-23H246M234 37H246" fill="none" stroke="#adcfda" stroke-width="2"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="74" y="101" fill="#b9dae6" font-size="23" font-weight="600" letter-spacing="6">CUHK-SZ  /  LIBRARY</text>
+    <text x="68" y="213" fill="#fff9eb" font-size="104" font-weight="700" letter-spacing="-3">RealWorld</text>
+    <rect x="76" y="271" width="43" height="5" fill="#ffca84"/>
+    <rect class="slow" x="76" y="271" width="43" height="5" fill="#fffcda"><animate attributeName="opacity" values="0;1;0" dur="5s" repeatCount="indefinite"/></rect>
+    <text x="141" y="285" fill="#d6ebef" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="35" letter-spacing="6">校园场景漫游</text>
+  </g>
+</svg>

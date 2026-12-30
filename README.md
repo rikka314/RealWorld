@@ -1,13 +1,23 @@
-# RealWorld 场景漫游
+![RealWorld · 校园场景漫游](.github/readme/banner.svg)
 
-[打开漫游](https://rikka314.github.io/RealWorld/)
+**[开始漫游](https://rikka314.github.io/RealWorld/) · [一起游览](#一起游览) · [键鼠与手机操作](#操作) · [模型资料](#场景)**
 
-| 建模模型 | 有 Harness | 无 Harness |
-| --- | --- | --- |
-| 6.3 Astra | [进入图书馆](https://rikka314.github.io/RealWorld/?scene=library-h) | [进入图书馆](https://rikka314.github.io/RealWorld/?scene=library-c) |
-| 6 Astra | [进入图书馆](https://rikka314.github.io/RealWorld/?scene=library-6-h) | [进入图书馆](https://rikka314.github.io/RealWorld/?scene=library-6-c) |
+从香港中文大学（深圳）图书馆二层中庭出发，步行或飞行探索六层空间。切换四个版本，比较不同模型和建模方式下的空间布局。
 
-选角色，和朋友选好同一版图书馆，保持「公开联机」开启，点「开始漫游」。四个版本均从香港中文大学（深圳）图书馆二层中庭进入。点左上角的版本名切换场景，会保留角色和当前楼层。角色、场景与联机偏好保存在当前浏览器中。
+## 选择图书馆
+
+点击渲染图进入对应版本。想和朋友碰面，请选同一张图，并在选角页开启「公开联机」。想独自游览，可在进入前关闭联机。
+
+| 使用 Harness | 未使用 Harness |
+| :---: | :---: |
+| [![6.3 Astra 使用 Harness 的图书馆](assets/scenes/library-h-thumb.webp)](https://rikka314.github.io/RealWorld/?scene=library-h) | [![6.3 Astra 未使用 Harness 的图书馆](assets/scenes/library-c-thumb.webp)](https://rikka314.github.io/RealWorld/?scene=library-c) |
+| [6.3 Astra · 启用](https://rikka314.github.io/RealWorld/?scene=library-h) | [6.3 Astra · 未启用](https://rikka314.github.io/RealWorld/?scene=library-c) |
+| [![6 Astra 使用 Harness 的图书馆](assets/scenes/library-6-h-thumb.webp)](https://rikka314.github.io/RealWorld/?scene=library-6-h) | [![6 Astra 未使用 Harness 的图书馆](assets/scenes/library-6-c-thumb.webp)](https://rikka314.github.io/RealWorld/?scene=library-6-c) |
+| [6 Astra · 启用](https://rikka314.github.io/RealWorld/?scene=library-6-h) | [6 Astra · 未启用](https://rikka314.github.io/RealWorld/?scene=library-6-c) |
+
+选好角色后点「开始漫游」。点左上角的版本名切换场景，会保留角色和当前楼层。角色、场景与联机偏好保存在当前浏览器中。
+
+> 建筑依据公开资料推定，与实地有差异。本项目与校方无隶属关系，请勿用作实际导航。
 
 ## 一起游览
 
@@ -32,7 +42,7 @@
 
 ## 场景
 
-这里展示 6.3 Astra 和 6 Astra 各自使用与未使用 Harness 的四份建模结果。建筑依据公开资料推定，存在尺寸、布局与通行差异。页面与校方无隶属关系，模型不用于实际导航。碰撞采样间距为水平 10 厘米、竖向 4 厘米。飞行可穿过几何，退出飞行时若没有安全落点将返回上次所在楼层。建筑的部分门窗为固定几何。
+这里展示 6.3 Astra 和 6 Astra 各自使用与未使用 Harness 的四份建模结果。建筑尺寸、布局与通行情况可能与实地不同。碰撞采样间距为水平 10 厘米、竖向 4 厘米。飞行可穿过几何，退出飞行时若没有安全落点将返回上次所在楼层。建筑的部分门窗为固定几何。
 
 | 版本 | 原模型 SHA-256 | 三角面数（含实例） |
 | --- | --- | ---: |
@@ -43,7 +53,15 @@
 
 6 Astra 的 Harness 网页版按材质与空间位置合并绘制，重复家具采用 GPU 实例化，保留原模型的三角面。玻璃和水面以透明混合近似折射。碰撞数据仍由合并前的几何生成，部分通道存在原模型的遮挡，可通过楼层按钮或飞行查看。
 
-网页和模型由 GitHub Pages 静态托管。请使用支持 WebGL 2、Import Maps 和 DecompressionStream 的现代浏览器。可以用 `python -m http.server 4386 --bind 127.0.0.1` 在本机预览。预览和线上使用不同的公共联机频道。新增场景由 scenes.json 登记，资源在 assets/scenes，使用 Y 向上、以米为单位的自包含静态 GLB。每版包含网页模型包、碰撞数据、场景背景和缩略图。
+## 本地预览
+
+网页和模型由 GitHub Pages 静态托管。请使用支持 WebGL 2、Import Maps 和 DecompressionStream 的现代浏览器。在仓库根目录运行下列命令，打开 [本机预览](http://127.0.0.1:4386/)。
+
+```sh
+python -m http.server 4386 --bind 127.0.0.1
+```
+
+预览和线上使用不同的公共联机频道。新增场景由 [scenes.json](scenes.json) 登记，资源在 [assets/scenes](assets/scenes)，使用 Y 向上、以米为单位的自包含静态 GLB。每版包含网页模型包、碰撞数据、场景背景和缩略图。
 
 ## 素材
 
